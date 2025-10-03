@@ -1,0 +1,171 @@
+Database:- 
+DB is a collection of data in a format that can be easily accessed (Digital)
+A software application used to manage our DB is called DBMS (Database Management System)
+We don't directly interact with our DB, instead we interact with the DBMS in form of queries. This DBMS is actually perform the operations on the DB and return the result.
+
+Types of Databases:-
+1. Relational: Data stored in table form. e.g., MySql, PostgreSQL, Oracle, SQL Server etc.
+2. Non-Relational(No Sql): Data not in table form. e.g., MongoDB, Cassandra etc.
+
+What is SQL?
+SQL is a Structured Programming Language which is used to interact with the relational databases.
+It is used to perform CRUD operations.
+
+What is SEQUEL?
+Structured English Query Language. Initially this language is known as SEQUEL then later on it is changed to SQL due to trademark issues.
+It was developed by IBM in 1973-74.
+
+What is schema?
+Schema is the design/structure of the table. Usually shown by the columns of table.
+
+Note:- You can run sql commands in upper case or lower case, as it isn't case sensitive. But the literals/variable names used inside sql is always case sensitive.
+
+DB commands:-
+1. CREATE DATABASE <db_name>;  // create new db
+1.1 CREATE DATABASE IF NOT EXISTS <db_name>;  // create new db only if it not exists already otherwise warning shows instead of any errors
+2. DROP DATABASE <db_name>;   // delete db
+2.1 DROP DATABASE IF EXISTS <db_name>;   // delete db only if exists otherwise warning shows instead of any errors
+3. USE <db_name>;   // enter inside db
+4. SHOW DATABASES;
+5. SHOW TABLES;
+
+Table Basic commands:-
+1. CREATE TABLE <table_name>(
+    <column_name1> <datatype> <constraint>,
+    <column_name2> <datatype> <constraint>,
+    <column_name3> <datatype> <constraint>,
+    ....
+    ...
+);   // define the schema of table using this command
+
+2. INSERT INTO <table_name> VALUES(<column1_value>, <column2_value>, <column3_value>, ...);    // add data into table
+
+3. SELECT <column_names or * for all columns> FROM <table_name>;    // show the data from table
+
+4. DROP TABLE <table_name>;   // delete the table
+
+
+SQL Datatypes:-
+1. CHAR:- string(0-255), can store characters of fixed length. ex:- CHAR(50) // here 50 is max size of character but max size is 256
+2. VARCHAR:- string(0-255), can store characters upto given length. ex:- VARCHAR(50). VARCHAR is much efficient because it only take the memory which is required, not all the pre-allocated space, which in this case is 50. While CHAR pre-allocate the defined space whether it is usable or not.
+3. BLOB:- string(0-65535), can store large strings. ex:- BLOB(1000)
+4. INT:- integer(-2,147,483,648 to 2,147,483,647). ex:- INT
+5. TINYINT:- for small integers (-128 to 127). ex:- TINYINT. BIGINT also there, for big integer values
+6. FLOAT:- for decimal numbers, precision upto 23 digits. ex:- FLOAT
+7. DOUBLE:- for big decimal numbers, with 24 to 53 digits. ex:- DOUBLE
+8. BOOLEAN:- boolean values 0 or 1. ex:- BOOLEAN
+
+Note:- Some datatypes i.e., INT, TINYINT, FLOAT etc. have range from -ve to +ve. Take example of TINYINT, i can store in between -128 to 127. But if i want to store 128 or 129 i either need to change the datatype or i use this signed and unsigned option. By using UNSIGNED with the datatype, it changes the range from (-128 to 127) to (0 to 255). And by-default SIGNED is present.
+ex:- TINYINT  // (-128 to 127)
+     TINYINT UNSIGNED  //  (0 to 255) better example is age, age is never going into -ve, for such cases we can use UNSIGNED with TINYINT
+
+
+Types of SQL Commands:-
+1. DDL(Data Definition Language):- create, alter, rename, truncate, drop
+2. DQL(Data Query Language):- select
+3. DML(Data Manipulation Language):- insert, update, delete
+4. DCL(Data Control Language):- grant & revoke permission to users
+5. TCL(Transaction Control Language):- start transaction, commits, rollbacks
+
+
+Keys:-
+1. Primary Key:- A column or set of column in a table that uniquely identifies each row. unique + not null value. only 1PK present.
+2. Foreign Key:- When PK of one table is used in second table, it will be automatically refer as FK. duplicate + null value. multiple FK present.
+
+
+Constraints:- Use to specify rules for data in a table.
+1. NOT NULL:- columns can't have a null or empty value. ex:- col1 INT NOT NULL
+2. UNIQUE:- each row of that columns must have different value. ex:- col2 INT UNIQUE
+3. PRIMARY KEY:- makes a column UNIQUE + NOT NULL, but can be used only once in a table. 
+   ex:- 
+       col3 INT PRIMARY KEY or, 
+       CREATE TABLE student (
+        id INT,
+        name VARCHAR(50),
+        PRIMARY KEY(id) or,     // second way to create a primary key in a column
+        PRIMARY KEY(id, name)   // this is also valid, here the combination of id+name makes it a primary key, not the individual value
+        );
+4. FOREIGN KEY:- use to create the links between two tables
+   ex:-
+       CREATE TABLE temp(
+        cust_id INT,
+        name VARCHAR(50),
+        FOREIGN KEY (cust_id) references customer(id)  // here "customer" is the main table and we are joining "temp" table with
+                                                          "customer" using foregin key cust_id to id column
+       );
+5. DEFAULT:- set the default value of column. ex:- age INT DEFAULT 18
+6. CHECK:- can limit the values allowed in column
+    ex:-
+        CREATE TABLE student (
+            id INT PRIMARY KEY,
+            name VARCHAR(52),
+            city VARCHAR(90),
+            age INT,
+            CONSTRAINT <optional_constraint_name> CHECK (age >= 18 AND city = "Delhi")  // can define in a constraint variable
+        );  or,
+        CREATE TABLE student (
+            age INT CHECK (age >= 18)   // directly defined with the column name
+        );
+
+
+Table related queries:-
+1. SELECT:-
+    SELECT * FROM <table_name>;    //shows all the data from mention table
+    SELECT <col_1>,<col_2> FROM <table_name>;  // shows data from col_1 and col_2 only
+    SELECT DISTINCT <col_1> FROM <table_name>; // DISTINCT keyword before column name remove the duplicate data
+
+2. INSERT:-
+    INSERT INTO <table_name> 
+    (<column1_name, column2_name>) 
+    VALUES
+    (col1_val1, col1_val2),
+    (col2_val1, col2_val2),
+    ...;     // this is perfect for adding large data
+
+    INSERT INTO <table_name> VALUES(<column1_value>, <column2_value>, <column3_value>, ...);   // this is also valid
+
+
+Clauses:- simply means conditions
+1. WHERE:- to define some conditions with SELECT data
+    ex:- SELECT * FROM student WHERE marks >= 80;  // filter only student records whose marks is greator than 79.
+    Operators with WHERE clause:-
+    a. Arthimetic: + - * / %
+    b. Comparison: = != > >= < <=
+    c. Logical: AND, OR, NOT, IN, BETWEEN, ALL, LIKE, ANY
+        ex:- 
+        SELECT * FROM student WHERE marks BETWEEN 80 AND 90;   // here 80 and 90 both included
+        SELECT * FROM student WHERE city IN ("Delhi", "Mumbai");
+    d. Bitwise: & |
+
+2. LIMIT:- set upper limit on rows
+    ex:- SELECT * FROM student LIMIT 3;   // only return 3 rows data. No error is return when limit asked is more
+
+3. ORDER BY:- to sort in ascending (ASC) or descending (DESC) order
+    here, ascending means: 1,2,3,4 and descending means: 4,3,2,1
+    ex:- 
+    SELECT * FROM student
+    ORDER BY city ASC;
+
+4. GROUP BY:- Group rows that have the same values into summary rows.
+    Simply this clause can create a group of a particular column and then we can perform some operations on it.
+    We usually use the aggregate functions with group by clause. 
+
+    Aggregate Functions:- These functions perform a calculation on a set of values of a particular column and return a single value.
+    1. count()
+    2. max()
+    3. min()
+    4. sum()
+    5. avg()
+    ex:-
+        SELECT MAX(marks) FROM student;    // return a single maximum value of marks column
+
+    GROUP BY ex:- count no of students in each city as:
+        SELECT city, count(name) FROM student
+        GROUP BY city;    // remember the number of group by = number of selected columns, otherwise error will arise
+
+        SELECT grade, COUNT(name) FROM student
+        WHERE city IN ("Delhi", "Mumbai")
+        GROUP BY grade
+        ORDER BY grade
+        LIMIT 5;
+
