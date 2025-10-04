@@ -16,7 +16,7 @@ Structured English Query Language. Initially this language is known as SEQUEL th
 It was developed by IBM in 1973-74.
 
 What is schema?
-Schema is the design/structure of the table. Usually shown by the columns of table.
+Schema is the design/structure of the table. Usually shown by the columns of table. It has information about data types and constraints of the columns.
 
 Note:- You can run sql commands in upper case or lower case, as it isn't case sensitive. But the literals/variable names used inside sql is always case sensitive.
 
@@ -87,12 +87,20 @@ Constraints:- Use to specify rules for data in a table.
         );
 4. FOREIGN KEY:- use to create the links between two tables
    ex:-
+       CREATE TABLE customer (
+        id INT PRIMARY KEY,
+        name VARCHAR(50)
+       );
+
        CREATE TABLE temp(
         cust_id INT,
         name VARCHAR(50),
-        FOREIGN KEY (cust_id) references customer(id)  // here "customer" is the main table and we are joining "temp" table with
-                                                          "customer" using foregin key cust_id to id column
+        FOREIGN KEY (cust_id) references customer(id)  // here "customer" is the other table and we are joining "temp" main table with
+                                                          "customer" using foregin key cust_id to id column(which is PK in customer) of customer
        );
+    Note:- customer = parent table
+           temp = child table, as this table getting data from customer table, that's why customer is parent table and temp is child table.
+
 5. DEFAULT:- set the default value of column. ex:- age INT DEFAULT 18
 6. CHECK:- can limit the values allowed in column
     ex:-
@@ -169,3 +177,75 @@ Clauses:- simply means conditions
         ORDER BY grade
         LIMIT 5;
 
+5. HAVING:- Similar to WHERE i.e., applies some condition on rows.
+    Used when we want to apply any condition after grouping.
+    Works on a single value while WHERE clause is works on the column.
+    ex:- count no. of students in each city where max marks cross 90
+        SELECT city, count(name) FROM student
+        GROUP BY city
+        HAVING max(marks) > 90;
+
+
+GENERAL ORDER to define clauses in query:-
+    SELECT <column_names>
+    FROM <table_names>
+    WHERE <conditions>      // WHERE add the conditions on the SELECT rows
+    GROUP BY <column_name>
+    HAVING <conditions>     // HAVING add the conditions on the groups created after GROUP BY
+    ORDER BY <column_name> ASC/DESC
+    LIMIT <limit_value>;
+
+
+More Table Related Queries:-
+3. UPDATE:- to update existing rows
+    syntax:- UPDATE <table_name>
+             SET <col1> = <new_val>, <col2> = <new_val>, ...
+             WHERE <condition>;
+    ex:- UPDATE student      // this will update the value of grades from A to A+
+         SET grade = "A+"
+         WHERE grade = "A";
+
+    Note:- If safe mode related error arises, run command to disable safe mode. This safe mode prevents the accidental changes, provided by SQL itself.
+        SET SQL_SAFE_UPDATES = 0 or 1;   // 0 to make it off and 1 to make it on
+
+4. DELETE:- to delete existing rows
+    syntax:- DELETE FROM <table_name>
+             WHERE <condition>;
+    ex:- DELETE FROM student
+         WHERE marks < 35;  // without where condition, it can delete all the data from student
+
+5. ALTER:- to change the schema, after creation of table
+    a. Add Column:-
+        ALTER TABLE student
+        ADD COLUMN age INT NOT NULL;
+
+    b. Drop Column:-
+        ALTER TABLE student
+        DROP COLUMN age;
+
+    c. Rename Table:-
+        ALTER TABLE student
+        RENAME TO college_student;
+
+    d. Change Column:-
+        ALTER TABLE <table_name>
+        CHANGE COLUMN <old_name> <new_name> <new_datatype> <new_constraint>;
+
+    e. Modify Column:-
+        ALTER TABLE <table_name>
+        MODIFY <col_name> <new_datatype> <new_constraint>;
+
+
+Cascading for Foreign Key:-
+Cascading means when updating/deleting the value in parent table it will update into child table automatically, when define while making a foreign key.
+1. ON DELETE CASCADE
+2. ON UPDATE CASCADE
+ex:-
+    CREATE TABLE student (
+        id INT PRIMARY KEY,
+        name VARCHAR(50),
+        courseId INT,
+        FOREIGN KEY (courseId) REFERENCES course(id)
+        ON DELETE CASCADE     // any changes in course table, it will automatically starts reflecting inside student table
+        ON UPDATE CASCADE     // without using cascading option, it will not allow you to change the value in parent table
+    );
