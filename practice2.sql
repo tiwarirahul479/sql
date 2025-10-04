@@ -78,3 +78,5 @@ DROP COLUMN age;
 
 ALTER TABLE student
 RENAME TO college_student;
+
+TRUNCATE TABLE student;

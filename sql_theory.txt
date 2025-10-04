@@ -235,6 +235,9 @@ More Table Related Queries:-
         ALTER TABLE <table_name>
         MODIFY <col_name> <new_datatype> <new_constraint>;
 
+6. TRUNCATE:- to delete table's all row data
+    ex:- TRUNCATE TABLE <table_name>;   // this only delete the rows data of a table, not the whole table which DROP command did
+
 
 Cascading for Foreign Key:-
 Cascading means when updating/deleting the value in parent table it will update into child table automatically, when define while making a foreign key.
