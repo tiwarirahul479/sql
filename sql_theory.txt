@@ -348,3 +348,46 @@ JOINS:- Used to combine two or more tables based on a common column between them
         FROM employee as a
         JOIN employee as b
         ON a.id = b.manager_id;
+
+
+UNION:- Used to combine the result of two or more SELECT statements. Gives Unique records. Usually used in FULL JOIN operation.
+    To use it:-
+        Every SELECT should have same number of columns
+        Columns must have similar data types**   // tested but found working with different datatypes of column
+        Column in every SELECT should be in same order
+    syntax:-
+        SELECT <columns> FROM <table_A>
+        UNION
+        SELECT <columns> FROM <table_B>;
+    Note:- UNION ALL is also there, which allows duplicate values as well
+
+
+Sub-Queries:- An Inner or Nested Query within another query. We can write sub-queries with SELECT, FROM and WHERE statements.
+    It involves 2 select statements. 
+    It provide dynamic values to our main query.
+    Help in building logic inside queries.
+    syntax:-
+        SELECT <column_name>
+        FROM <table_name>
+        WHERE <column_name> <operator> (<sun-query>);
+    ex:- Find the details of those students, whose marks is greator than class average?
+         Here, you can find the average of class with the help of sub-query. Because class average is a dynamic value, it could be change if marks of any student will change.
+        using in WHERE:-
+            SELECT * FROM student
+            WHERE marks > (SELECT AVG(marks) FROM student);
+
+        using in FROM:- find max marks from delhi students.
+            SELECT MAX(marks)
+            FROM (SELECT * FROM student WHERE city = "delhi") AS temp;  // don't forget alias here
+
+
+My-SQL Views:- It is a virtual table, created from a main/real table, which might have fewer information about the table.
+    View always shows up-to-date data, as db engine recreates the view everytime a user queries it.
+    It'll work as a normal table.
+    syntax:-
+        CREATE VIEW <view_name> AS
+        SELECT rollno, name FROM student;
+
+        SELECT * FROM <view_name>;
+
+        DROP VIEW <view_name>;

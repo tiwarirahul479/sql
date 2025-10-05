@@ -97,3 +97,7 @@ SELECT a.name as Manager_Name, b.name
 FROM employee as a
 JOIN employee as b
 ON a.id = b.manager_id;
+
+SELECT stu_id FROM student
+UNION
+SELECT course_name FROM course;

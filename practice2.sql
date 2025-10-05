@@ -80,3 +80,27 @@ ALTER TABLE student
 RENAME TO college_student;
 
 TRUNCATE TABLE student;
+
+SELECT * FROM student
+WHERE marks > (SELECT AVG(marks) FROM student);
+
+SELECT name, rollno FROM student
+WHERE rollno IN (SELECT rollno FROM student
+WHERE rollno % 2 = 0);
+
+SELECT rollno FROM student
+WHERE rollno % 2 != 0;
+
+SELECT * FROM student
+WHERE marks = (SELECT MAX(marks) FROM student
+WHERE city = "delhi");
+
+SELECT MAX(marks)
+FROM (SELECT * FROM student WHERE city = "delhi") AS temp;
+
+CREATE VIEW stud_view AS
+SELECT rollno, name, marks FROM student;
+
+SELECT * FROM stud_view;
+
+DROP VIEW stud_view;
