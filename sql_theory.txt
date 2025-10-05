@@ -252,3 +252,99 @@ ex:-
         ON DELETE CASCADE     // any changes in course table, it will automatically starts reflecting inside student table
         ON UPDATE CASCADE     // without using cascading option, it will not allow you to change the value in parent table
     );
+
+
+Alias:- Means short name or temporary name. 'AS' keyword is used. Mostly used with joins.
+
+
+JOINS:- Used to combine two or more tables based on a common column between them.
+1. Inner Join:- Return records that have matching values in both tables.
+    syntax:-
+        SELECT <column_name>    // this can join the common components of table_A with table_B
+        FROM <table_A>
+        INNER JOIN <table_B>
+        ON <table_A.col_name> = <table_B.col_name>;
+
+        SELECT <column_name>    // same join with alias
+        FROM <table_A> AS <alias_name1>
+        INNER JOIN <table_B> AS <alias_name2>
+        ON <alias_name1.col_name> = <alias_name2.col_name>;
+
+2. Outer Join:-
+    a. Left Join:- Return, All records from left table + common record from right table. For non-matching rows, return null in right side
+        syntax:-
+            SELECT <column_name>
+            FROM <table_A>          // here define left table (all records from this table)
+            LEFT JOIN <table_B>     // here define right table (only common records)
+            ON <table_A.col_name> = <table_B.col_name>;
+
+    b. Right Join:- Return, All records from right table + common records from left table. For non-matching rows, return null in left side
+        syntax:-
+            SELECT <col_name>
+            FROM <table_B>          // here define left table (only common records)
+            RIGHT JOIN <table_A>   // here define right table (all records from this table)
+            ON <table_B.col_name> = <table_A.col_name>;
+
+    c. Full Join:- All records from left table + All records from right table. Simply we are joining left join and right join together using "UNION" keyword.
+        syntax:-
+            SELECT *                            // left join
+            FROM student
+            LEFT JOIN course
+            ON student.stu_id = course.stu_id
+            UNION                                // this keyword joins with unique value
+            SELECT *                             // right join
+            FROM student
+            RIGHT JOIN course
+            ON student.stu_id = course.stu_id;
+
+    Note:- 
+        Remember, table define in FROM is always left table.
+        Table define in JOIN is always right table. Then conditions follows accordingly.
+        Final table will show FROM table + JOIN table.
+        Modify SELECT like this:- SELECT student.stu_id, student.name, course.course_name   // here student and courses are table names
+    
+3. Exclusive Outer Joins:-
+    a. Left Exclusive Join:- Only return the data of left table, not even the common one. Simply, took those rows after implementing LEFT JOIN, which was having null value for right table.
+        syntax:-
+            SELECT *
+            FROM student
+            LEFT JOIN course
+            ON student.stu_id = course.stu_id
+            WHERE course.stu_id IS NULL;
+
+    b. Right Exclusive Join:- Only return the data of right table, not even the common one. Simply, took those rows after implementing RIGHT JOIN, which was having null value for left table.
+        syntax:-
+            SELECT *
+            FROM student
+            RIGHT JOIN course
+            ON student.stu_id = course.stu_id
+            WHERE student.stu_id IS NULL;
+
+    c. Full Exclusive Join:- Left table data + right table data - common data. Use UNION on Left Exclusive Join + Right Exclusive Join.
+        syntax:-
+            SELECT *
+            FROM student as s1
+            LEFT JOIN course as c1
+            ON s1.stu_id = c1.stu_id
+            WHERE c1.stu_id IS NULL
+            UNION
+            SELECT *
+            FROM student as s2
+            RIGHT JOIN course as c2
+            ON s2.stu_id = c2.stu_id
+            WHERE s2.stu_id IS NULL;
+
+4. Self Join:- Table is joined with itself.
+    syntax:-
+        SELECT <col_name> 
+        FROM <table1> 
+        JOIN <table1>
+        ON table1.col1 = table.col2;    // here, col1 and col2 are refering to the same value
+    example:- 
+        We were having one table named as Employee. Schema is Id, Name, Manager_Id is present. Here, manager is also the employee of company, hence it also stores the Id of Employee table. If i wanted to add a new column manager name, self join is perfect.
+        To achieve this, we are using self join which is creating a new table with managers name on it. Check the example inside joins_practice.sql file.
+
+        SELECT a.name as Manager_Name, b.name
+        FROM employee as a
+        JOIN employee as b
+        ON a.id = b.manager_id;
