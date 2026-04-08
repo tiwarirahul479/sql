@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gold_metal_rates_list_view" model="ir.ui.view">
+        <field name="name">gold.metal.rates.list.view</field>
+        <field name="model">metal.rate</field>
+        <field name="arch" type="xml">
+            <list>                
+                <field name="date"/>
+                <field name="rate_24k"/>
+                <field name="rate_22k"/>
+                <field name="rate_18k"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="gold_metal_rates_form_view" model="ir.ui.view">
+        <field name="name">gold.metal.rates.form.view</field>
+        <field name="model">metal.rate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="rate_24k" readonly="1"/>
+                        <field name="rate_22k" readonly="1"/>
+                        <field name="rate_18k" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="date" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gold_metal_rates" model="ir.actions.act_window">
+        <field name="name">Gold Rates</field>
+        <field name="res_model">metal.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create new Metal Rates
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_metal_rates"
+        name="Metal Rates"
+        groups="sales_team.group_sale_salesman"
+        parent="sale.sale_menu_root"
+        sequence="35">
+
+        <menuitem id="menu_gold_metal_rates"
+            name="Gold Rates"
+            groups="sales_team.group_sale_salesman"
+            action="action_gold_metal_rates"
+            sequence="1"/>
+
+    </menuitem>
+</odoo>
