@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_jewellery" model="ir.ui.view">
+        <field name="name">sale.order.form.jewellery</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="after">
+                <field name="barcode_number"/>
+                <field name="metal_purity_code" readonly="1"/>
+                <field name="metal_rate" readonly="1"/>
+                <field name="gross_weight"/>
+                <field name="net_weight" readonly="1"/>
+                <field name="making_rate"/>
+                <field name="total_amount" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//group" position="inside">
+                <group string="Jewellery">
+                    <field name="barcode_number"/>
+                    <field name="metal_purity_code" readonly="1"/>
+                    <field name="metal_rate" readonly="1"/>
+                    <field name="gross_weight"/>
+                    <field name="wastage_percent"/>
+                    <field name="wastage_weight" readonly="1"/>
+                    <field name="misc_weight"/>
+                    <field name="net_weight" readonly="1"/>
+                    <field name="metal_value" readonly="1"/>
+                    <field name="making_rate"/>
+                    <field name="total_amount" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sequence_jewellery_barcode" model="ir.sequence">
+        <field name="name">Jewellery Barcode</field>
+        <field name="code">jewellery.barcode</field>
+        <field name="prefix">CJM</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_jewellery_barcode" model="ir.actions.report">
+        <field name="name">Jewellery Barcode Label</field>
+        <field name="model">purchase.order.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cosmic_jewellery_mgmt.report_jewellery_barcode_label</field>
+        <field name="report_file">cosmic_jewellery_mgmt.report_jewellery_barcode_label</field>
+        <field name="print_report_name">'Jewellery Barcode - %s' % (object.barcode_number or '')</field>
+    </record>
+
+    <template id="report_jewellery_barcode_label">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <h2>Jewellery Barcode Label</h2>
+                    <p><strong>Product:</strong> <span t-esc="o.product_id.display_name"/></p>
+                    <p><strong>Metal Purity:</strong> <span t-esc="o.metal_purity_code"/></p>
+                    <p><strong>Gross Weight:</strong> <span t-esc="o.gross_weight"/> gm</p>
+                    <p><strong>Net Weight:</strong> <span t-esc="o.net_weight"/> gm</p>
+                    <p><strong>Barcode:</strong> <span t-esc="o.barcode_number"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

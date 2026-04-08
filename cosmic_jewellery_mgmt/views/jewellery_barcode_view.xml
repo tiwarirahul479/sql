@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jewellery_barcode_tree_view" model="ir.ui.view">
+        <field name="name">jewellery.barcode.tree.view</field>
+        <field name="model">jewellery.barcode</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="barcode_number"/>
+                <field name="product_id"/>
+                <field name="metal_purity_code"/>
+                <field name="gross_weight"/>
+                <field name="net_weight"/>
+                <field name="making_rate"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="jewellery_barcode_form_view" model="ir.ui.view">
+        <field name="name">jewellery.barcode.form.view</field>
+        <field name="model">jewellery.barcode</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="barcode_number"/>
+                        <field name="product_id"/>
+                        <field name="metal_purity_code"/>
+                        <field name="state"/>
+                    </group>
+                    <group string="Weights">
+                        <field name="gross_weight"/>
+                        <field name="wastage_percent"/>
+                        <field name="wastage_weight"/>
+                        <field name="misc_weight"/>
+                        <field name="net_weight"/>
+                    </group>
+                    <group string="Pricing">
+                        <field name="metal_rate"/>
+                        <field name="metal_value"/>
+                        <field name="making_rate"/>
+                        <field name="total_amount"/>
+                    </group>
+                    <group string="Links">
+                        <field name="purchase_line_id"/>
+                        <field name="sale_line_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_jewellery_barcodes" model="ir.actions.act_window">
+        <field name="name">Jewellery Barcodes</field>
+        <field name="res_model">jewellery.barcode</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_jewellery_root"
+        name="Jewellery"
+        parent="sale.sale_menu_root"
+        sequence="36"/>
+
+    <menuitem id="menu_jewellery_barcodes"
+        name="Barcodes"
+        parent="menu_jewellery_root"
+        action="action_jewellery_barcodes"
+        sequence="1"/>
+</odoo>

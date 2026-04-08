@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_jewellery" model="ir.ui.view">
+        <field name="name">purchase.order.form.jewellery</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_qty']" position="after">
+                <field name="barcode_number" readonly="1"/>
+                <field name="metal_purity_code" readonly="1"/>
+                <field name="gross_weight"/>
+                <field name="net_weight" readonly="1"/>
+                <field name="making_rate"/>
+                <field name="total_amount" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//group" position="inside">
+                <group string="Jewellery">
+                    <field name="barcode_number" readonly="1"/>
+                    <field name="metal_purity_code" readonly="1"/>
+                    <field name="metal_rate"/>
+                    <field name="gross_weight"/>
+                    <field name="wastage_percent"/>
+                    <field name="wastage_weight" readonly="1"/>
+                    <field name="misc_weight"/>
+                    <field name="net_weight" readonly="1"/>
+                    <field name="metal_value" readonly="1"/>
+                    <field name="making_rate"/>
+                    <field name="total_amount" readonly="1"/>
+                    <button
+                        name="action_download_barcode_label"
+                        string="Download Barcode Label"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': [('barcode_number', '=', False)]}"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
