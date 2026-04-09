@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_inherit_jewellery" model="ir.ui.view">
+        <field name="name">view.purchase.order.inherit.jewellery</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="after">
+                <field name="metal_purity_code" readonly="1" optional="hide"/>
+                <field name="gross_weight" optional="hide"/>
+                <field name="wastage_percent" optional="hide"/>
+                <field name="misc_weight" optional="hide"/>
+                <field name="net_weight" readonly="1" optional="hide"/>
+                <field name="metal_rate" optional="hide"/>
+                <field name="metal_value" readonly="1" optional="hide"/>
+                <field name="making_rate" optional="hide"/>
+                <field name="total_amount" readonly="1" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <button name="action_print_barcode_label"
+                    type="object"
+                    string="Barcode"
+                    class="oe_link" invisible="parent.state not in ['purchase']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

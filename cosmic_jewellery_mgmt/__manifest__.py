@@ -17,6 +17,10 @@
         'data/barcode_sequence.xml',
 
         'views/metal_rate_view.xml',
+        'views/purchase_order_view.xml',
+        'views/sale_order_view.xml',
+
+        'report/jewellery_barcode_report.xml',
     ],
     'application': True
 }
