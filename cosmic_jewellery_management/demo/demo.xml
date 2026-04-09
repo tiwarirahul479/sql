@@ -1,0 +1,108 @@
+<odoo noupdate="1">
+
+    <!-- ===========================
+         1. METAL RATES
+    ============================ -->
+    <record id="demo_rate_day1" model="metal.rate">
+        <field name="date">2026-01-01</field>
+        <field name="rate_24k">6500</field>
+        <field name="rate_22k">6000</field>
+        <field name="rate_18k">5200</field>
+    </record>
+
+    <record id="demo_rate_day2" model="metal.rate">
+        <field name="date">2026-01-02</field>
+        <field name="rate_24k">6550</field>
+        <field name="rate_22k">6050</field>
+        <field name="rate_18k">5250</field>
+    </record>
+
+    <!-- ===========================
+         2. PRODUCT ATTRIBUTE: PURITY
+    ============================ -->
+    <record id="attr_purity" model="product.attribute">
+        <field name="name">Purity</field>
+        <field name="create_variant">always</field>
+    </record>
+
+    <record id="attr_purity_24k" model="product.attribute.value">
+        <field name="name">24K</field>
+        <field name="attribute_id" ref="attr_purity"/>
+    </record>
+
+    <record id="attr_purity_22k" model="product.attribute.value">
+        <field name="name">22K</field>
+        <field name="attribute_id" ref="attr_purity"/>
+    </record>
+
+    <record id="attr_purity_18k" model="product.attribute.value">
+        <field name="name">18K</field>
+        <field name="attribute_id" ref="attr_purity"/>
+    </record>
+
+    <!-- ===========================
+         3. PRODUCT TEMPLATE
+    ============================ -->
+    <record id="tmpl_gold_ring" model="product.template">
+        <field name="name">Gold Ring</field>
+        <field name="type">consu</field>
+        <field name="list_price">0</field>
+    </record>
+
+    <record id="tmpl_gold_ring_purity" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="tmpl_gold_ring"/>
+        <field name="attribute_id" ref="attr_purity"/>
+        <field name="value_ids" eval="[(6,0,[
+            ref('attr_purity_24k'),
+            ref('attr_purity_22k'),
+            ref('attr_purity_18k')
+        ])]"/>
+    </record>
+
+    <!-- ===========================
+         4. PURCHASE ORDER (USING VARIANT)
+    ============================ -->
+    <record id="demo_po" model="purchase.order">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="date_order">2026-01-01</field>
+    </record>
+
+    <!-- Use 22K VARIANT -->
+    <!-- <record id="demo_po_line1" model="purchase.order.line">
+        <field name="order_id" ref="demo_po"/>
+        <field name="product_id" ref="product_product_22k"/>
+        <field name="product_qty">1</field>
+        <field name="price_unit">10000</field>
+        <field name="gross_weight">8</field>
+        <field name="wastage_percent">5</field>
+        <field name="misc_weight">0.2</field>
+        <field name="metal_rate">6000</field>
+        <field name="making_rate">1500</field>
+    </record> -->
+
+    <!-- ===========================
+         5. BARCODE ITEM (VARIANT BASED)
+    ============================ -->
+    <!-- <record id="demo_barcode_ring" model="jewellery.barcode">
+        <field name="name">BARC/000001</field>
+        <field name="product_id" ref="product_product_22k"/>
+        <field name="gross_weight">8</field>
+        <field name="net_weight">8.2</field>
+        <field name="is_sold">False</field>
+    </record> -->
+
+    <!-- ===========================
+         6. SALES ORDER
+    ============================ -->
+    <!-- <record id="demo_sale_order" model="sale.order">
+        <field name="partner_id" ref="base.res_partner_2"/>
+    </record>
+
+    <record id="demo_sale_order_line" model="sale.order.line">
+        <field name="order_id" ref="demo_sale_order"/>
+        <field name="product_id" ref="product_product_22k"/>
+        <field name="barcode_number">BARC/000001</field>
+        <field name="product_uom_qty">1</field>
+    </record> -->
+
+</odoo>

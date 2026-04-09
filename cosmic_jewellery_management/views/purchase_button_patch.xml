@@ -1,0 +1,16 @@
+<odoo>
+  <record id="view_purchase_order_jewel_line_button" model="ir.ui.view">
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//field[@name='order_line']/list/field[@name='barcode_id']" position="after">
+        <button name="action_print_barcode"
+                type="object"
+                string="Download Barcode Label"
+                class="oe_link"/>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

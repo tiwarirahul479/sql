@@ -1,0 +1,56 @@
+
+<odoo>
+  <!-- <template id="report_jewellery_barcode_tmpl">
+    <t t-call="web.external_layout">
+      <div class="page">
+        <strong><t t-esc="o.product_id.display_name"/></strong><br/>
+        Purity: <t t-esc="o.metal_purity"/><br/>
+        Gross: <t t-esc="o.gross_weight"/> | Net: <t t-esc="o.net_weight"/><br/>
+        Barcode: <t t-esc="o.barcode_id.name"/>
+      </div>
+    </t>
+  </template> -->
+    <!-- <template id="report_jewellery_barcode_template">
+      <t t-call="web.basic_layout">
+          <div class="page">
+              <h3><t t-esc="o.product_id.display_name"/></h3>
+              <p>Barcode: <t t-esc="o.barcode_id.name"/></p>
+              <p>Purity: <t t-esc="o.metal_purity"/></p>
+              <p>Gross Weight: <t t-esc="o.gross_weight"/></p>
+          </div>
+      </t>
+  </template> -->
+
+  <template id="report_jewellery_barcode_template">
+    <t t-call="web.basic_layout">
+
+        <!-- LOOP IS REQUIRED -->
+        <t t-foreach="docs" t-as="o">
+            <div class="page">
+
+                <h3>
+                    <t t-esc="o.product_id.display_name"/>
+                </h3>
+
+                <p>
+                    <strong>Barcode:</strong>
+                    <t t-esc="o.barcode_id.name"/>
+                </p>
+
+                <p>
+                    <strong>Purity:</strong>
+                    <t t-esc="o.metal_purity"/>
+                </p>
+
+                <p>
+                    <strong>Gross Weight:</strong>
+                    <t t-esc="o.gross_weight"/>
+                </p>
+
+            </div>
+        </t>
+
+    </t>
+</template>
+
+</odoo>

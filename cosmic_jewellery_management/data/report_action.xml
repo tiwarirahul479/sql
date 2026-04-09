@@ -1,0 +1,14 @@
+<odoo>
+
+    <record id="action_jewellery_barcode_report" model="ir.actions.report">
+        <field name="name">Jewellery Barcode</field>
+        <field name="model">purchase.order.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cosmic_jewellery_management.report_jewellery_barcode_template</field>
+        <field name="report_file">cosmic_jewellery_management.report_jewellery_barcode_template</field>
+        <field name="print_report_name">'Product Barcode'</field>
+        <field name="binding_model_id" ref="model_purchase_order_line"></field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

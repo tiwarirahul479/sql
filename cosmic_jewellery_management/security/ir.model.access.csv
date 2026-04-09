@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_metal_rate,access_metal_rate,model_metal_rate,,1,1,1,1
+access_jewellery_barcode,access_jewellery_barcode,model_jewellery_barcode,,1,1,1,1

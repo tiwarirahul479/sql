@@ -1,0 +1,21 @@
+
+<odoo>
+  <record id="view_purchase_order_jewel" model="ir.ui.view">
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+        <field name="metal_purity" readonly="1"/>
+        <field name="gross_weight"/>
+        <field name="wastage_percent"/>
+        <field name="misc_weight"/>
+        <field name="net_weight" readonly="1"/>
+        <field name="metal_rate"/>
+        <field name="metal_value" readonly="1"/>
+        <field name="making_rate"/>
+        <field name="total_amount" readonly="1"/>
+        <field name="barcode_id" readonly="1"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

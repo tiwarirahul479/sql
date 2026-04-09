@@ -1,0 +1,9 @@
+
+<odoo>
+  <record id="seq_jewellery_barcode" model="ir.sequence">
+    <field name="name">Jewellery Barcode</field>
+    <field name="code">jewellery.barcode</field>
+    <field name="prefix">BARC/</field>
+    <field name="padding">6</field>
+  </record>
+</odoo>
